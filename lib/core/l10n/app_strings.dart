@@ -20,4 +20,20 @@ class AppStrings {
   static const cancel = 'Cancel';
   static const delete = 'Delete';
   static const retry = 'Retry';
+
+  static const todayTab = 'Today';
+  static const historyTab = 'History';
+  static const insightsTab = 'Insights';
+  static const settingsTab = 'Settings';
+
+  static const howAreYouFeeling = 'How are you feeling?';
+  static const dailyReflection = 'Daily Reflection';
+  static const reflectionHint = 'Write what happened today...';
+  static const saveEntry = 'Save Entry';
+  static const selectMoodPrompt = 'Please select a mood rating';
+  static const offlineSaved = 'Offline saved';
+  static const entrySaved = 'Entry saved';
+  static const reflectionPromptTitle = "Today's Reflection Prompt";
+  static const reflectionPromptBody =
+      'What is one small victory you experienced today, no matter how minor it might seem?';
 }

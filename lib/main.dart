@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/l10n/app_strings.dart';
+import 'core/router/home_shell.dart';
+import 'features/auth/domain/auth_state.dart';
 import 'features/auth/ui/signin_screen.dart';
 import 'firebase_options.dart';
 
@@ -12,17 +14,19 @@ void main() async {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
-  } catch (_) {
-    // In unit/widget test environments, Firebase.initializeApp is skipped
-  }
+  } catch (_) {}
   runApp(const ProviderScope(child: MentalZenApp()));
 }
 
-class MentalZenApp extends StatelessWidget {
+class MentalZenApp extends ConsumerWidget {
   const MentalZenApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final authAsync = ref.watch(authStateChangesProvider);
+    final authUser =
+        authAsync.valueOrNull ?? ref.watch(authRepositoryProvider).currentUser;
+
     return MaterialApp(
       title: AppStrings.appName,
       debugShowCheckedModeBanner: false,
@@ -33,7 +37,7 @@ class MentalZenApp extends StatelessWidget {
           brightness: Brightness.light,
         ),
       ),
-      home: const SignInScreen(),
+      home: authUser == null ? const SignInScreen() : const HomeShell(),
     );
   }
 }

@@ -1,0 +1,13 @@
+{
+  "name": "mental-zen-functions",
+  "version": "1.0.0",
+  "description": "Cloud Functions for Mental Zen",
+  "main": "index.js",
+  "scripts": {
+    "lint": "node --check index.js && node --check src/insight.js && node --check src/prompts/insight_prompt.js",
+    "test": "node --test test/insight.test.js"
+  },
+  "engines": {
+    "node": "20"
+  }
+}

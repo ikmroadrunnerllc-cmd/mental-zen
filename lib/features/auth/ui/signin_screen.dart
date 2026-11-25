@@ -217,8 +217,9 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
         ? AppStrings.alreadyHaveAccountPrompt
         : AppStrings.noAccountPrompt;
     final action = _isSignUp ? AppStrings.signIn : AppStrings.signUp;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
+    return Wrap(
+      alignment: WrapAlignment.center,
+      crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         Text(prompt, style: const TextStyle(color: Colors.grey, fontSize: 13)),
         GestureDetector(

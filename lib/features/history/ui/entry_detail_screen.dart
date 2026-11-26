@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../auth/domain/auth_state.dart';
+import '../../entries/domain/entry_controller.dart';
 import '../../entries/domain/journal_entry.dart';
 
-class EntryDetailScreen extends StatelessWidget {
+class EntryDetailScreen extends ConsumerWidget {
   final JournalEntry entry;
 
   const EntryDetailScreen({super.key, required this.entry});
@@ -14,13 +17,51 @@ class EntryDetailScreen extends StatelessWidget {
     return 'Neutral';
   }
 
+  Future<void> _confirmDelete(BuildContext context, WidgetRef ref) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Delete Entry'),
+        content: const Text('Remove this journal entry permanently?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    final authRepo = ref.read(authRepositoryProvider);
+    final user =
+        ref.read(authStateChangesProvider).valueOrNull ?? authRepo.currentUser;
+    if (user == null) return;
+    await ref.read(entryRepositoryProvider).deleteEntry(user.uid, entry.id);
+    if (context.mounted) {
+      Navigator.of(context).pop();
+    }
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final formattedDate = DateFormat('EEEE, MMM d, yyyy • h:mm a')
         .format(entry.createdAt.toLocal());
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Entry Detail')),
+      appBar: AppBar(
+        title: const Text('Entry Detail'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.delete_outline),
+            tooltip: 'Delete Entry',
+            onPressed: () => _confirmDelete(context, ref),
+          ),
+        ],
+      ),
       body: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(

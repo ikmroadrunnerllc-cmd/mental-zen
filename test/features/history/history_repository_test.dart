@@ -63,6 +63,9 @@ class FakeEntryRepo implements EntryRepository {
   }
 
   @override
+  Future<void> deleteEntry(String uid, String entryId) async {}
+
+  @override
   Future<void> deleteAllEntries(String uid) async {}
 }
 

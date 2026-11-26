@@ -71,6 +71,12 @@ class FakeEntryRepo implements EntryRepository {
   }
 
   @override
+  Future<void> deleteEntry(String uid, String entryId) async {
+    items.removeWhere((e) => e.id == entryId);
+    _controller.add(List.unmodifiable(items));
+  }
+
+  @override
   Future<void> deleteAllEntries(String uid) async {
     items.clear();
     _controller.add(const []);

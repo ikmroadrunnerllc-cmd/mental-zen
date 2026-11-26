@@ -3,19 +3,29 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/l10n/app_strings.dart';
+import 'core/router/demo_overrides.dart';
 import 'core/router/home_shell.dart';
 import 'features/auth/domain/auth_state.dart';
 import 'features/auth/ui/signin_screen.dart';
 import 'firebase_options.dart';
 
+const bool _demoWalkthrough = bool.fromEnvironment('DEMO_WALKTHROUGH');
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  try {
-    await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
-    );
-  } catch (_) {}
-  runApp(const ProviderScope(child: MentalZenApp()));
+  if (!_demoWalkthrough) {
+    try {
+      await Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform,
+      );
+    } catch (_) {}
+  }
+  runApp(
+    ProviderScope(
+      overrides: _demoWalkthrough ? buildDemoOverrides() : const [],
+      child: const MentalZenApp(),
+    ),
+  );
 }
 
 class MentalZenApp extends ConsumerWidget {

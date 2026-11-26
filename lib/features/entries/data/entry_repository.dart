@@ -10,6 +10,7 @@ abstract class EntryRepository {
     required String text,
     double baselineSentiment = 0.0,
   });
+  Future<void> deleteEntry(String uid, String entryId);
   Future<void> deleteAllEntries(String uid);
 }
 
@@ -83,6 +84,11 @@ class FirestoreEntryRepository implements EntryRepository {
       isPendingSync: true,
       baselineSentiment: baselineSentiment,
     );
+  }
+
+  @override
+  Future<void> deleteEntry(String uid, String entryId) async {
+    await _entriesRef(uid).doc(entryId).delete();
   }
 
   @override

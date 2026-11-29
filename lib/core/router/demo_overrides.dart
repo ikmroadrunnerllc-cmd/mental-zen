@@ -44,6 +44,11 @@ class _DemoAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<UserEntity> signInWithGoogle() async {
+    return signInWithEmailPassword('student@gmail.com', 'google_oauth');
+  }
+
+  @override
   Future<void> signOut() async {
     _user = null;
     _controller.add(null);

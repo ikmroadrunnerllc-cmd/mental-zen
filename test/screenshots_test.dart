@@ -42,6 +42,9 @@ class _ShotAuthRepo implements AuthRepository {
   ) async => user!;
 
   @override
+  Future<UserEntity> signInWithGoogle() async => user!;
+
+  @override
   Future<void> signOut() async {}
 }
 

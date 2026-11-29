@@ -5,5 +5,6 @@ abstract class AuthRepository {
   UserEntity? get currentUser;
   Future<UserEntity> signInWithEmailPassword(String email, String password);
   Future<UserEntity> signUpWithEmailPassword(String email, String password);
+  Future<UserEntity> signInWithGoogle();
   Future<void> signOut();
 }

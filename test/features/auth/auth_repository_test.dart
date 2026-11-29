@@ -1,7 +1,61 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mental_zen/features/auth/domain/auth_exceptions.dart';
+import 'package:mental_zen/features/auth/domain/auth_repository.dart';
+import 'package:mental_zen/features/auth/domain/auth_state.dart';
 import 'package:mental_zen/features/auth/domain/auth_validators.dart';
 import 'package:mental_zen/features/auth/domain/user_entity.dart';
+import 'package:mental_zen/features/auth/ui/signin_screen.dart';
+
+class _TestAuthRepo implements AuthRepository {
+  final _controller = StreamController<UserEntity?>.broadcast();
+  UserEntity? _user;
+  bool googleTapped = false;
+  bool shouldCancelGoogle = false;
+
+  @override
+  Stream<UserEntity?> get authStateChanges => _controller.stream;
+
+  @override
+  UserEntity? get currentUser => _user;
+
+  @override
+  Future<UserEntity> signInWithEmailPassword(
+    String email,
+    String password,
+  ) async {
+    _user = UserEntity(uid: 'u1', email: email);
+    return _user!;
+  }
+
+  @override
+  Future<UserEntity> signUpWithEmailPassword(
+    String email,
+    String password,
+  ) async {
+    _user = UserEntity(uid: 'u1', email: email);
+    return _user!;
+  }
+
+  @override
+  Future<UserEntity> signInWithGoogle() async {
+    googleTapped = true;
+    if (shouldCancelGoogle) {
+      throw AuthException.fromFirebaseCode('google-sign-in-cancelled');
+    }
+    _user = const UserEntity(uid: 'g1', email: 'student@gmail.com');
+    _controller.add(_user);
+    return _user!;
+  }
+
+  @override
+  Future<void> signOut() async {
+    _user = null;
+  }
+}
 
 void main() {
   group('Auth Domain - UserEntity', () {
@@ -78,6 +132,29 @@ void main() {
         unknown.message,
         equals('Authentication failed. Please try again.'),
       );
+
+      final cancelled = AuthException.fromFirebaseCode(
+        'google-sign-in-cancelled',
+      );
+      expect(cancelled.message, equals('Google sign-in was cancelled.'));
+    });
+
+    testWidgets('Continue with Google triggers signInWithGoogle', (
+      tester,
+    ) async {
+      final repo = _TestAuthRepo();
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [authRepositoryProvider.overrideWithValue(repo)],
+          child: const MaterialApp(home: SignInScreen()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Continue with Google'));
+      await tester.pumpAndSettle();
+
+      expect(repo.googleTapped, isTrue);
     });
   });
 }

@@ -39,6 +39,11 @@ class FakeAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<UserEntity> signInWithGoogle() async {
+    return signInWithEmailPassword('student@gmail.com', 'google');
+  }
+
+  @override
   Future<void> signOut() async {
     _user = null;
     _controller.add(null);

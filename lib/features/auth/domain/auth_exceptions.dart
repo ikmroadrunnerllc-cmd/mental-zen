@@ -32,6 +32,16 @@ class AuthException implements Exception {
           'The password provided is too weak.',
           'weak-password',
         );
+      case 'google-sign-in-cancelled':
+        return const AuthException(
+          'Google sign-in was cancelled.',
+          'google-sign-in-cancelled',
+        );
+      case 'account-exists-with-different-credential':
+        return const AuthException(
+          'An account already exists with a different sign-in method.',
+          'account-exists-with-different-credential',
+        );
       default:
         return AuthException('Authentication failed. Please try again.', code);
     }

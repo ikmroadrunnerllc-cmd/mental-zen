@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart' as fb;
+import 'package:google_sign_in/google_sign_in.dart';
 
 import '../domain/auth_exceptions.dart';
 import '../domain/auth_repository.dart';
@@ -6,9 +7,13 @@ import '../domain/user_entity.dart';
 
 class FirebaseAuthRepository implements AuthRepository {
   final fb.FirebaseAuth _firebaseAuth;
+  final GoogleSignIn _googleSignIn;
 
-  FirebaseAuthRepository({fb.FirebaseAuth? firebaseAuth})
-    : _firebaseAuth = firebaseAuth ?? fb.FirebaseAuth.instance;
+  FirebaseAuthRepository({
+    fb.FirebaseAuth? firebaseAuth,
+    GoogleSignIn? googleSignIn,
+  }) : _firebaseAuth = firebaseAuth ?? fb.FirebaseAuth.instance,
+       _googleSignIn = googleSignIn ?? GoogleSignIn();
 
   UserEntity? _mapFirebaseUser(fb.User? user) {
     if (user == null) return null;
@@ -75,8 +80,37 @@ class FirebaseAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<UserEntity> signInWithGoogle() async {
+    try {
+      final account = await _googleSignIn.signIn();
+      if (account == null) {
+        throw AuthException.fromFirebaseCode('google-sign-in-cancelled');
+      }
+      final auth = await account.authentication;
+      final credential = fb.GoogleAuthProvider.credential(
+        accessToken: auth.accessToken,
+        idToken: auth.idToken,
+      );
+      final userCredential = await _firebaseAuth.signInWithCredential(
+        credential,
+      );
+      final user = _mapFirebaseUser(userCredential.user);
+      if (user == null) {
+        throw const AuthException('User payload empty after Google sign-in.');
+      }
+      return user;
+    } on fb.FirebaseAuthException catch (e) {
+      throw AuthException.fromFirebaseCode(e.code);
+    } catch (e) {
+      if (e is AuthException) rethrow;
+      throw AuthException('Google sign-in failed: $e');
+    }
+  }
+
+  @override
   Future<void> signOut() async {
     try {
+      await _googleSignIn.signOut();
       await _firebaseAuth.signOut();
     } catch (e) {
       throw AuthException('Failed to sign out: $e');

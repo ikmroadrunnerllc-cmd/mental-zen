@@ -76,7 +76,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                   const SizedBox(height: 24),
                   _buildDivider(),
                   const SizedBox(height: 16),
-                  _buildGoogleButton(),
+                  _buildGoogleButton(authState.isLoading),
                   const SizedBox(height: 24),
                   _buildTogglePrompt(),
                 ],
@@ -194,13 +194,14 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     );
   }
 
-  Widget _buildGoogleButton() {
+  Widget _buildGoogleButton(bool isLoading) {
     return SizedBox(
       height: 48,
       child: OutlinedButton(
-        onPressed: () {
-          // Google sign-in dispatch hook
-        },
+        onPressed: isLoading
+            ? null
+            : () =>
+                  ref.read(authControllerProvider.notifier).signInWithGoogle(),
         style: OutlinedButton.styleFrom(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),

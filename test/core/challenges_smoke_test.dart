@@ -38,6 +38,9 @@ class FakeAuthRepo implements AuthRepository {
   ) async => _user;
 
   @override
+  Future<UserEntity> signInWithGoogle() async => _user;
+
+  @override
   Future<void> signOut() async {}
 }
 

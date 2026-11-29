@@ -9,7 +9,7 @@
 - [x] Day 7: F2 — Journal entry domain entities and offline-capable EntryRepository.
 - [x] Day 8: F2 — Entry composer UI with 5-point segmented mood buttons.
 - [x] Day 9: F3 — History list screen, date grouping, and Firestore pagination query.
-- [ ] Day 10: Firestore security rules validation and unit testing via Firebase Emulator suite.
+- [x] Day 10: Firestore security rules validation and unit testing via Firebase Emulator suite.
 - [x] Day 11: F4 — Streak calculation logic, domain unit tests, and history indicators.
 - [x] Day 12: F5 — Pure Dart offline lexicon scorer and 200-stem dictionary.
 - [x] Day 13: F5 — Firebase Cloud Functions setup, callable endpoint, and PII redaction.

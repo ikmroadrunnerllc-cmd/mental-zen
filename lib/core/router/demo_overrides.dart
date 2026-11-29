@@ -82,6 +82,36 @@ class _DemoEntryRepository implements EntryRepository {
         ),
         baselineSentiment: 0.15,
       ),
+      JournalEntry(
+        id: 'demo_3',
+        mood: 5,
+        text: 'Got great feedback on my project presentation and slept well.',
+        createdAt: now.subtract(const Duration(days: 4)),
+        dateKey: JournalEntry.formatDateKey(
+          now.subtract(const Duration(days: 4)),
+        ),
+        baselineSentiment: 0.85,
+      ),
+      JournalEntry(
+        id: 'demo_4',
+        mood: 2,
+        text: 'Stressed about two overlapping deadlines, took a short break.',
+        createdAt: now.subtract(const Duration(days: 5)),
+        dateKey: JournalEntry.formatDateKey(
+          now.subtract(const Duration(days: 5)),
+        ),
+        baselineSentiment: -0.45,
+      ),
+      JournalEntry(
+        id: 'demo_5',
+        mood: 1,
+        text: 'Exhausted after an all-nighter debugging a build issue.',
+        createdAt: now.subtract(const Duration(days: 6)),
+        dateKey: JournalEntry.formatDateKey(
+          now.subtract(const Duration(days: 6)),
+        ),
+        baselineSentiment: -0.78,
+      ),
     ];
   }
 
@@ -136,6 +166,33 @@ class _DemoInsightStore implements InsightStore {
       confidence: 'high',
       isFallback: false,
       baselineSentiment: 0.72,
+    ),
+    const DailyInsight(
+      dateKey: '2026-11-27',
+      sentiment: 0.15,
+      topics: ['academics'],
+      insight: 'Steady study session logged. Keep pacing your breaks.',
+      confidence: 'low',
+      isFallback: true,
+      baselineSentiment: 0.15,
+    ),
+    const DailyInsight(
+      dateKey: '2026-11-25',
+      sentiment: 0.85,
+      topics: ['academics', 'sleep'],
+      insight: 'Good rest aligned with your highest mood this week.',
+      confidence: 'high',
+      isFallback: false,
+      baselineSentiment: 0.85,
+    ),
+    const DailyInsight(
+      dateKey: '2026-11-24',
+      sentiment: -0.45,
+      topics: ['work'],
+      insight: 'Take a gentle break tonight and focus on one small step.',
+      confidence: 'low',
+      isFallback: true,
+      baselineSentiment: -0.45,
     ),
   ];
 

@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "lint": "node --check index.js && node --check src/insight.js && node --check src/prompts/insight_prompt.js",
-    "test": "node --test test/insight.test.js"
+    "test": "node --test test/insight.test.js",
+    "test:rules": "node --test test/rules_emulator.js"
   },
   "engines": {
     "node": "20"

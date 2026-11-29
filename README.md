@@ -61,3 +61,9 @@ Mental Zen uses the Google Gemini API (via server-side Firebase Cloud Functions 
 - **Platform:** Android-only focus for the undergraduate scope; iOS and web builds are not supported or tested.
 - **App Check:** Firebase App Check enforcement is deferred in Milestone 1.
 - **AI Quota:** Cloud Function insight generation is rate-limited to 20 calls per hour per user to avoid unexpected API usage spikes.
+
+### Third-party assets
+
+Pixel art from the Mana Seed collection by Seliel the Shaper.
+License: https://selieltheshaper.weebly.com/user-license.html
+Her license prohibits use alongside generative AI. Personal project, accepted risk.

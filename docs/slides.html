@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mental Zen — Project 2 Presentation</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f4f5f7;
+      color: #1f2328;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .deck {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1020px;
+      min-height: 580px;
+      background: #ffffff;
+      border: 1px solid #d8dee4;
+      border-radius: 14px;
+      padding: 44px 52px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .slide.active { display: flex; }
+    .qid {
+      position: absolute;
+      top: 28px;
+      right: 36px;
+      background: #1f2328;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+    h1 { font-size: 40px; margin-bottom: 14px; }
+    h2 { font-size: 30px; margin-bottom: 22px; padding-right: 160px; }
+    .sub { font-size: 20px; color: #57606a; margin-bottom: 24px; }
+    ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    li {
+      font-size: 21px;
+      line-height: 1.45;
+      padding-left: 24px;
+      position: relative;
+    }
+    li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+    .shot-card {
+      text-align: center;
+      font-size: 13px;
+      color: #57606a;
+    }
+    .shot-card img {
+      width: 100%;
+      border: 1px solid #d8dee4;
+      border-radius: 8px;
+      margin-bottom: 6px;
+    }
+    .compare-box {
+      text-align: center;
+      font-size: 14px;
+      color: #57606a;
+    }
+    .compare-box img {
+      max-height: 360px;
+      border: 1px solid #d8dee4;
+      border-radius: 8px;
+      margin-bottom: 6px;
+    }
+    .box {
+      background: #f6f8fa;
+      border: 1px solid #d8dee4;
+      border-radius: 10px;
+      padding: 18px 22px;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 18px 0;
+    }
+    .step {
+      background: #f6f8fa;
+      border: 1px solid #1f2328;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-weight: 600;
+      font-size: 18px;
+    }
+    .arrow { font-size: 22px; font-weight: bold; }
+    code {
+      background: #eef1f4;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.9em;
+    }
+    .foot {
+      font-size: 14px;
+      color: #6e7781;
+      margin-top: 20px;
+      border-top: 1px solid #eaeef2;
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .controls {
+      height: 56px;
+      background: #ffffff;
+      border-top: 1px solid #d8dee4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+    button {
+      background: #1f2328;
+      color: #ffffff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.35; cursor: default; }
+    #counter { font-size: 14px; font-weight: 600; color: #57606a; min-width: 64px; text-align: center; }
+    @media print {
+      body { height: auto; overflow: visible; background: #fff; }
+      .controls { display: none; }
+      .deck { display: block; padding: 0; }
+      .slide { display: flex !important; page-break-after: always; box-shadow: none; margin-bottom: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+
+    <section class="slide active">
+      <div class="qid">Mental Zen</div>
+      <div>
+        <h1>Mental Zen</h1>
+        <p class="sub">Private Android Mood Journal (Flutter + Firebase)</p>
+        <ul>
+          <li>Solo Developer: Mario Gutierrez</li>
+          <li>Track: Undergraduate</li>
+          <li>Required Topic Questions: <code>MEN-U1</code> &amp; <code>MEN-U2</code></li>
+          <li>Lifecycle Questions: <code>UG-01</code>, <code>UG-02</code>, <code>UG-03</code>, <code>UG-05</code>, <code>UG-09</code>, <code>UG-10</code></li>
+        </ul>
+      </div>
+      <div class="foot"><span>github.com/ikmroadrunnerllc-cmd/mental-zen</span><span>Use ← / → keys</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="qid">UG-01 · Plan &amp; Users</div>
+      <div>
+        <h2>Who It's For &amp; Question Plan</h2>
+        <ul>
+          <li><strong>Users:</strong> College students wanting a fast, private daily check-in</li>
+          <li><strong>Problem:</strong> Many journals feel cluttered, slow, or don't work offline</li>
+          <li><strong>Goal:</strong> Log mood (1–5) + note in seconds, even without Wi-Fi</li>
+          <li><strong>Success Check:</strong> 9 core features (<code>F1–F9</code>) + 4 design challenges (<code>C1–C4</code>)</li>
+        </ul>
+        <div class="box" style="margin-top: 22px;">
+          <strong>Presentation Order:</strong> Intro (<code>UG-01</code>) → Design &amp; Code (<code>UG-02</code>, <code>UG-03</code>) → Live App (<code>MEN-U1</code>) → AI &amp; Eval (<code>MEN-U2</code>) → Tests &amp; AI Log (<code>UG-05</code>, <code>UG-09</code>, <code>UG-10</code>)
+        </div>
+      </div>
+      <div class="foot"><span>Proposal: docs/proposal/PROPOSAL.md</span><span>2 / 11</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="qid">UG-02 · Design Change</div>
+      <div>
+        <h2>Wireframe vs. Working App</h2>
+        <div class="two-col">
+          <ul>
+            <li>Replaced a mood slider with <strong>5 tap buttons</strong> (1–5) so taps don't miss</li>
+            <li>Changed row chips to <code>Wrap</code> after testing <code>320dp</code> screens at <code>2x</code> text size</li>
+            <li>Kept one clean 4-tab bar: Today, History, Insights, Settings</li>
+          </ul>
+          <div class="two-col" style="gap: 12px;">
+            <div class="compare-box">
+              <img src="wireframes/02-today.svg" alt="Today wireframe" />
+              <div>Early Wireframe</div>
+            </div>
+            <div class="compare-box">
+              <img src="screenshots/02-today.png" alt="Today app screenshot" />
+              <div>Final App</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>Fix commit: 20e9d2c</span><span>3 / 11</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="qid">App Screens</div>
+      <div>
+        <h2>All 6 Screens in the App</h2>
+        <div class="shot-grid">
+          <div class="shot-card"><img src="screenshots/01-signin.png" alt="Sign In" /><div>1. Sign In</div></div>
+          <div class="shot-card"><img src="screenshots/02-today.png" alt="Today" /><div>2. Today</div></div>
+          <div class="shot-card"><img src="screenshots/03-history.png" alt="History" /><div>3. History</div></div>
+          <div class="shot-card"><img src="screenshots/04-entry-detail.png" alt="Entry Detail" /><div>4. Detail</div></div>
+          <div class="shot-card"><img src="screenshots/05-insights.png" alt="Insights" /><div>5. Insights</div></div>
+          <div class="shot-card"><img src="screenshots/06-settings.png" alt="Settings" /><div>6. Settings</div></div>
+        </div>
+      </div>
+      <div class="foot"><span>Rendered in test/screenshots_test.dart</span><span>4 / 11</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="qid">UG-03 · Flutter Data Flow</div>
+      <div>
+        <h2>How One Tap Saves to Firestore</h2>
+        <div class="flow">
+          <div class="step">1. TodayScreen._save()</div>
+          <div class="arrow">→</div>
+          <div class="step">2. EntryController.submitEntry()</div>
+          <div class="arrow">→</div>
+          <div class="step">3. FirestoreEntryRepository</div>
+          <div class="arrow">→</div>
+          <div class="step">4. Cloud Firestore</div>
+        </div>
+        <ul>
+          <li><strong>UI Layer:</strong> Checks mood is picked &amp; text is &le; 1000 chars (never touches Firebase)</li>
+          <li><strong>Controller:</strong> Scores text offline, sets loading/error state with <code>AsyncValue</code></li>
+          <li><strong>Repository:</strong> Saves under <code>users/{uid}/entries</code> with <code>serverTimestamp()</code></li>
+          <li><strong>Offline:</strong> Shows <code>Offline saved</code> chip while pending sync</li>
+        </ul>
+      </div>
+      <div class="foot"><span>docs/architecture.md</span><span>5 / 11</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="qid">MEN-U1 (REQUIRED) · Core</div>
+      <div>
+        <h2>Private Mood &amp; Journal Flow</h2>
+        <ul>
+          <li><strong>Auth (<code>F1</code>):</strong> Email/Password + Google Sign-In with inline input errors</li>
+          <li><strong>Create &amp; Read (<code>F2</code>, <code>F3</code>):</strong> Save mood 1–5 + text; view newest-first in History</li>
+          <li><strong>Streak (<code>F4</code>):</strong> Counts consecutive calendar days (same-day entries count once)</li>
+          <li><strong>Empty States:</strong> Dedicated cards on History (<em>"No journal entries yet"</em>) &amp; Insights</li>
+          <li><strong>Filter:</strong> Filter History by <code>All</code> or <code>Mood 1–5</code></li>
+        </ul>
+      </div>
+      <div class="foot"><span>Live demo: docs/walkthrough/mental_zen_full_demo.mp4</span><span>6 / 11</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="qid">MEN-U1 (REQUIRED) · Rules</div>
+      <div>
+        <h2>Security, Deletion, Conflicts &amp; Reminders</h2>
+        <ul>
+          <li><strong>Cross-User Block:</strong> <code>firestore.rules</code> requires <code>request.auth.uid == uid</code></li>
+          <li><strong>Verified Live:</strong> Emulator test confirms User B gets <code>403</code> on User A's data</li>
+          <li><strong>Deletion:</strong> Single-entry delete on Detail + <code>"DELETE"</code> cascade in Settings</li>
+          <li><strong>Conflict Recovery:</strong> Daily insights key by date (<code>yyyy-mm-dd</code>) + offline cache</li>
+          <li><strong>Reminder Cap:</strong> 1 daily slot (<code>id: 1001</code>), invalid time defaults to <code>20:00</code></li>
+        </ul>
+      </div>
+      <div class="foot"><span>functions/test/rules_emulator.js</span><span>7 / 11</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="qid">MEN-U2 (REQUIRED) · AI</div>
+      <div>
+        <h2>Featured AI Logic &amp; Privacy</h2>
+        <ul>
+          <li><strong>Comparison:</strong> Fixed daily prompt on Today vs. adaptive card on Insights</li>
+          <li><strong>Inputs:</strong> Mood (1–5), reflection (&le; 1000 chars), last 14 days of numbers only</li>
+          <li><strong>Offline Baseline:</strong> Local Dart <code>LexiconScorer</code> (~200 stems, negators, 1.5x)</li>
+          <li><strong>Privacy &amp; Abstention:</strong> <code>redactPii()</code> strips names/emails; blank notes skip AI</li>
+          <li><strong>Fallback:</strong> 4s timeout + 1 retry → local score with <code>Low Confidence</code> chip</li>
+        </ul>
+        <div class="box" style="margin-top: 16px;">
+          <strong>Non-Diagnostic Notice:</strong> Mental Zen is for personal self-reflection only—not medical or clinical advice.
+        </div>
+      </div>
+      <div class="foot"><span>docs/ai-contract.md · functions/src/insight.js</span><span>8 / 11</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="qid">MEN-U2 (REQUIRED) · Eval</div>
+      <div>
+        <h2>AI Baseline Evaluation Results</h2>
+        <div class="two-col">
+          <div class="box">
+            <strong>Measured on 30-Entry Set:</strong><br /><br />
+            • Correct: <strong>24 / 30</strong><br />
+            • Accuracy: <strong>80.0%</strong> (<code>0.800</code>)<br />
+            • Cohen's Kappa: <strong>0.651</strong><br />
+            • Baseline speed: <strong>14 ms</strong> total
+          </div>
+          <ul>
+            <li><strong>Miss 1 (Sarcasm):</strong> <em>"Oh fantastic, another 4-hour bug"</em> scored positive</li>
+            <li><strong>Miss 2 (Word sense):</strong> <em>"Hard work paid off"</em> triggered on <em>"hard"</em></li>
+            <li><strong>Honest Limit:</strong> Live Gemini API speed &amp; fallback rate are <code>unmeasured</code> until deployed with billing/key</li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot"><span>assets/eval/entries.json · docs/eval-log.md</span><span>9 / 11</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="qid">UG-05 &amp; UG-09 · Tests &amp; AI Log</div>
+      <div>
+        <h2>Testing &amp; Responsible AI Use</h2>
+        <ul>
+          <li><strong>Flutter Tests:</strong> <code>46 / 46</code> passing (happy, invalid, boundary, offline, <code>320dp</code> layout)</li>
+          <li><strong>Cloud Function Tests:</strong> <code>3 / 3</code> passing (auth, 20/hr cap, PII scrub)</li>
+          <li><strong>Security Rules Test:</strong> <code>1 / 1</code> passing in live Firebase Emulator</li>
+          <li><strong>Code Checks:</strong> <code>flutter analyze</code> (0 issues) &amp; <code>dart format</code> clean</li>
+          <li><strong>AI Transparency:</strong> Logged in <code>AI_USE.md</code> &amp; <code>AI_Usage_Log.md</code></li>
+        </ul>
+      </div>
+      <div class="foot"><span>scripts/verify.sh</span><span>10 / 11</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="qid">UG-10 · Wrap-Up</div>
+      <div>
+        <h2>Final Reflection &amp; Next Steps</h2>
+        <ul>
+          <li><strong>What Works Best:</strong> Fast offline-first mood capture, streak tracking, and safe fallback</li>
+          <li><strong>Android Build:</strong> Release APK built &amp; tested (<code>52.4 MB</code>)</li>
+          <li><strong>Honest Limits:</strong> Live cloud Gemini latency unmeasured; Storage is rules/delete-ready without image UI</li>
+          <li><strong>Next Steps:</strong> Deploy Cloud Functions with live Gemini billing and record cloud latency metrics</li>
+        </ul>
+      </div>
+      <div class="foot"><span>Thank you!</span><span>11 / 11</span></div>
+    </section>
+
+  </main>
+
+  <footer class="controls">
+    <button id="prev" type="button">← Previous</button>
+    <span id="counter">1 / 11</span>
+    <button id="next" type="button">Next →</button>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counter = document.getElementById('counter');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    let index = 0;
+
+    function show(n) {
+      index = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === index));
+      counter.textContent = `${index + 1} / ${slides.length}`;
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === slides.length - 1;
+    }
+
+    prevBtn.addEventListener('click', () => show(index - 1));
+    nextBtn.addEventListener('click', () => show(index + 1));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') show(index + 1);
+      if (e.key === 'ArrowLeft') show(index - 1);
+    });
+    show(0);
+  </script>
+</body>
+</html>

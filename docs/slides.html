@@ -160,10 +160,11 @@
     button:disabled { opacity: 0.35; cursor: default; }
     #counter { font-size: 14px; font-weight: 600; color: #57606a; min-width: 64px; text-align: center; }
     @media print {
+      @page { size: 11in 6.5in; margin: 0.2in; }
       body { height: auto; overflow: visible; background: #fff; }
       .controls { display: none; }
       .deck { display: block; padding: 0; }
-      .slide { display: flex !important; page-break-after: always; box-shadow: none; margin-bottom: 24px; }
+      .slide { display: flex !important; min-height: 5.8in; page-break-after: always; box-shadow: none; margin-bottom: 12px; }
     }
   </style>
 </head>

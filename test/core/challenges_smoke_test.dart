@@ -156,4 +156,36 @@ void main() {
       expect(find.text('Export Journal Data (JSON)'), findsOneWidget);
     },
   );
+
+  testWidgets('closing the Delete Account dialog throws no errors', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          authRepositoryProvider.overrideWithValue(FakeAuthRepo()),
+          entryRepositoryProvider.overrideWithValue(FakeEntryRepo()),
+          insightRepositoryProvider.overrideWithValue(
+            InsightRepository(store: FakeInsightStore()),
+          ),
+          remoteConfigServiceProvider.overrideWithValue(
+            RemoteConfigService(backend: FakeRemoteConfigBackend()),
+          ),
+        ],
+        child: const MaterialApp(home: HomeShell()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Delete Account'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'DELETE');
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Type DELETE to confirm.'), findsNothing);
+  });
 }

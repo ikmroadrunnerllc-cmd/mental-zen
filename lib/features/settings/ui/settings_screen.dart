@@ -149,8 +149,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       ),
     );
 
+    // Not disposed here: the dialog still uses it while its closing
+    // animation plays. It is freed once the dialog is gone.
     final typed = controller.text.trim();
-    controller.dispose();
     if (confirmed != true) return;
 
     setState(() => _busy = true);

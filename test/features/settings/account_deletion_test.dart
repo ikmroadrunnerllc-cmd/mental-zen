@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mental_zen/features/entries/domain/journal_entry.dart';
 import 'package:mental_zen/features/settings/data/account_service.dart';
@@ -7,6 +8,7 @@ import 'package:mental_zen/features/settings/data/account_service.dart';
 class FakeDeletionBackend implements AccountDeletionBackend {
   final List<String> steps = [];
   bool failAtStorage = false;
+  bool storageMissing = false;
 
   @override
   Future<void> deleteEntries(String uid) async {
@@ -22,6 +24,12 @@ class FakeDeletionBackend implements AccountDeletionBackend {
   Future<void> deleteStorage(String uid) async {
     if (failAtStorage) {
       throw Exception('Storage deletion failed');
+    }
+    if (storageMissing) {
+      throw FirebaseException(
+        plugin: 'firebase_storage',
+        code: 'object-not-found',
+      );
     }
     steps.add('storage');
   }
@@ -94,6 +102,19 @@ void main() {
         'userDoc',
         'auth',
       ]);
+    });
+
+    test('continues cascade when there are no stored files', () async {
+      final backend = FakeDeletionBackend()..storageMissing = true;
+      final service = AccountService(backend: backend);
+
+      final deleted = await service.deleteAccount(
+        uid: 'u1',
+        confirmationText: 'DELETE',
+      );
+
+      expect(deleted, isTrue);
+      expect(backend.steps, ['entries', 'insights', 'userDoc', 'auth']);
     });
 
     test('propagates clear error if cascade fails midway', () async {

@@ -99,7 +99,12 @@ class AccountService {
     }
     await _backend.deleteEntries(uid);
     await _backend.deleteInsights(uid);
-    await _backend.deleteStorage(uid);
+    try {
+      await _backend.deleteStorage(uid);
+    } on FirebaseException catch (e) {
+      // No files or no bucket means there is nothing to delete.
+      if (e.code != 'object-not-found') rethrow;
+    }
     await _backend.deleteUserDoc(uid);
     await _backend.deleteAuthUser();
     return true;
